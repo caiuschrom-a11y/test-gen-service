@@ -1,0 +1,14 @@
+[project]
+name = "test-gen-service"
+version = "0.1.0"
+description = "Auto-generate pytest/jest tests for a codebase. Qwen-powered. One-shot $500-2000 per repo or subscription."
+requires-python = ">=3.11"
+dependencies = ["openai>=1.55.0", "click>=8.1.0", "tenacity>=9.0.0", "pathspec>=0.12.0"]
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+[project.scripts]
+testgen = "src.cli:cli"
